@@ -1,0 +1,41 @@
+{
+  "name": "yanzari-transpiled-language",
+  "version": "0.0.1",
+  "description": "my programming language that will transpile to SRB2 Lua.",
+  "keywords": [
+    "language",
+    "srb2",
+    "Lua",
+    "transpiled",
+    "yanzari"
+  ],
+  "homepage": "https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript.git"
+  },
+  "license": "GPL-2.0-only",
+  "author": "yanzari",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "node dist/test.js"
+  },
+  "dependencies": {
+    "bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "bun@1.4.5": true
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
