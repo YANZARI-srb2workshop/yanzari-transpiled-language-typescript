@@ -1,4 +1,7 @@
+import * as z from "zod"
 import { type byte } from "../../aliases"
+import { isThisTypeNode } from "typescript/unstable/ast"
+import { ThrowError } from "../../ZodUtils"
 
 // Carriage Return
 const CR: number = 13
@@ -6,8 +9,19 @@ const CR: number = 13
 // Line Feed
 const LF: number = 10
 
+// Array Schema
+const ByteArraySchema: z.ZodArray<z.ZodNumber> = z.array(z.number({
+    error: "Items inside the Array must be Bytes."
+}),{
+    error: "Must Be a Array"
+})
+
 // Byte Array To 2D Byte Array
 export function ByteArrayTo2DByteArray(array: byte[]): byte[][] {
+    let Result: z.ZodSafeParseResult<number[]> = ByteArraySchema.safeParse(array)
+    if (Result.success==false) {
+        ThrowError(Result)
+    }
     let output: byte[][] = [[]]
     let lines: number = 1
     {

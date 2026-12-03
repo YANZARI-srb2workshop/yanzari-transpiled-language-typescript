@@ -1,6 +1,8 @@
+import * as z from "zod"
 import { type byte } from "../aliases"
 import { StringToByteArray } from "./utils/Arrayizer"
 import { ByteArrayTo2DByteArray } from "./utils/Liner"
+import { ThrowError } from "../ZodUtils"
 
 export type SourceCodeContentText = byte[][]
 
@@ -8,6 +10,15 @@ interface SourceCodeInterface {
     filename?: string,
     content: string
 }
+
+const $SourceCodeInterface = z.object({
+    filename: z.optional(z.string({
+        error: "must be a string"
+    })),
+    content: z.string({
+        error: "must be a string"
+    })
+})
 
 interface SourceCodeContent {
     raw: string,
@@ -21,6 +32,10 @@ export class SourceCode {
     constructor(
         options: SourceCodeInterface
     ) {
+        let ParsingResult = $SourceCodeInterface.safeParse(options)
+        if (ParsingResult.success==false) {
+            ThrowError(ParsingResult)
+        }
         this.filename = options?.filename
 
         // a byte array containing the file's content.

@@ -3,7 +3,7 @@
 	<h3 align="center">Yanzari's Transpiled Language</h3>
 	<sup>YTL</sup>
 	<p align="center">
-		my programming language that will transpile to SRB2 Lua.
+		my programming language that will transpile to Lua, Blua, MoonScript, and Luau.
 		<br />
 		It will include typing, various statements (e.g., <code>with</code>), and user-defined operators, and will generate valid, optimized SRB2 Lua code.
 	</p>
