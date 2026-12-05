@@ -5,12 +5,6 @@ import { ByteArrayTo2DByteArray } from "./utils/Liner"
 import { ThrowError } from "../ZodUtils"
 
 export type SourceCodeContentText = byte[][]
-
-interface SourceCodeInterface {
-    filename?: string,
-    content: string
-}
-
 const $SourceCodeInterface = z.object({
     filename: z.optional(z.string({
         error: "must be a string"
@@ -19,11 +13,21 @@ const $SourceCodeInterface = z.object({
         error: "must be a string"
     })
 })
+type SourceCodeInterface = z.infer<typeof $SourceCodeInterface>
 
-interface SourceCodeContent {
-    raw: string,
-    normalized: SourceCodeContentText
-}
+const $SourceCodeContent = z.object({
+    raw: z.string({
+        error: "must be a string"
+    }),
+    normalized: z.array(z.array(z.number({
+        error: "must be a byte"
+    }), {
+        error: "must be a byte[]"
+    }),{
+        error: "must be a byte[][]"
+    })
+})
+type SourceCodeContent = z.infer<typeof $SourceCodeContent>
 
 export class SourceCode {
     filename?: string;
