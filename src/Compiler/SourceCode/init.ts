@@ -13,7 +13,7 @@ const $SourceCodeInterface = z.object({
         error: "must be a string"
     })
 })
-type SourceCodeInterface = z.infer<typeof $SourceCodeInterface>
+export type SourceCodeInterface = z.infer<typeof $SourceCodeInterface>
 
 const $SourceCodeContent = z.object({
     raw: z.string({
@@ -27,10 +27,10 @@ const $SourceCodeContent = z.object({
         error: "must be a byte[][]"
     })
 })
-type SourceCodeContent = z.infer<typeof $SourceCodeContent>
+export type SourceCodeContent = z.infer<typeof $SourceCodeContent>
 
 export class SourceCode {
-    filename?: string;
+    filename: string|undefined;
     content: SourceCodeContent;
 
     constructor(

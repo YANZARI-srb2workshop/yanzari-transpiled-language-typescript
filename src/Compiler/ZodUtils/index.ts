@@ -12,7 +12,7 @@ export function ThrowError(Result: z.ZodSafeParseResult<any>) {
             value
         ) => {
             message += value.toString()
-            message += ": "
+            message += " "
         })
         message += value.message
     });
