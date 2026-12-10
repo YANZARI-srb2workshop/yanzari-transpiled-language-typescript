@@ -20,12 +20,12 @@ const $Error = z.object({
         error: "must be a ErrorInterface"
     })
 })
-type Error = z.infer<typeof $Error>
 const $default_type = z.optional(z.string({
     error: "must be a string"
 }))
 
-class ScannerErrorBucket {
+type Error = z.infer<typeof $Error>
+export class ErrorBucket {
     default_type: string|undefined = "SyntaxError";
 
     constructor(

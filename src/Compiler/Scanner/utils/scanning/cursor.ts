@@ -3,14 +3,14 @@ import { SourceCode } from "../../../SourceCode/init"
 import { ThrowError } from "../../../ZodUtils"
 import { Span } from "../../../Shared/span"
 import type { byte } from "../../../aliases"
-import type { Marker } from "../backtracking/marker"
+import { Marker } from "../backtracking/marker"
 import { ToDo } from "../../../Errors/TODO"
 
 const BYTE_MAX_VALUE = 255
 const RANGE_MAX_VALUE = 255
 const $SourceCodeInstance = z.instanceof(SourceCode)
 const $OptionalNumber = z.optional(z.number())
-
+const $Marker = z.instanceof(Marker)
 export class Cursor {
     source: SourceCode
     previous: byte|undefined
@@ -68,22 +68,71 @@ export class Cursor {
             }
         }
     }
+    public backtrack(marker: Marker): byte|undefined {
+        let SafeResult = $Marker.safeParse(marker)
+        if (SafeResult.success==false) {
+            ThrowError(SafeResult)
+        }
+        this.location = new Span(marker.line,marker.column)
+        
+        let Line = this.source.content.normalized[this.location.line]
+        if (Line==undefined) return undefined
+        let old = Line[this.location.column]
 
-    // TODO
-    public backtrack(marker: Marker): never {
-        throw new ToDo('not implemented yet')
+        this.previous = Line[this.location.column-1]
+        this.current = Line[this.location.column]
+        this.next = Line[this.location.column+1]
+        return old
     }
-    // TODO
-    public isEOL(): never {
-        throw new ToDo('not implemented yet')
+    public isEOL(): boolean {
+        if (this.current==null && this.source.content.normalized[this.location.line+1]!=null) {
+            return true
+        }
+        return false
     }
-    // TODO
-    public isEOF(): never {
-        throw new ToDo('not implemented yet')
+    public isEOF(): boolean {
+        if (this.current==null && this.source.content.normalized[this.location.line+1]==null) {
+            return true
+        }
+        return false
     }
-    // TODO
-    public getCharacter(line: number, column: number): never {
-        throw new ToDo('not implemented yet')
+    public getCharacter(line: number, column: number): byte|undefined {
+        if (line==undefined) {
+		    line = 0
+        }
+        if (column==undefined) {
+            column = 0
+        }
+        let SafeResult = $OptionalNumber.safeParse(line)
+        if (SafeResult.success==false) {
+            ThrowError(SafeResult)
+        }
+        SafeResult = $OptionalNumber.safeParse(column)
+        if (SafeResult.success==false) {
+            ThrowError(SafeResult)
+        }
+        let Line = this.source.content.normalized[this.location.line+line]
+        if (Line==undefined) {
+            return undefined
+        }
+        if (line>=1) {
+            if (!(this.location.line+line<=this.source.content.normalized.length)) {
+                return undefined
+            }
+            if (!(typeof this.source.content.normalized[this.location.line+line]=="object")) {
+                return undefined
+            }
+            if (!(column+1<=Line.length)) {
+                return undefined
+            }
+        }
+        if (!(this.location.line<=this.source.content.normalized.length)) {
+            return undefined
+        }
+        if (!((this.location.column+column<=Line.length))) {
+            return undefined
+        }
+        return Line[this.location.column+column]
     }
     // TODO
     public matchACharacter(the_char_used_for_match: byte|undefined,the_char_to_match: byte): never {
