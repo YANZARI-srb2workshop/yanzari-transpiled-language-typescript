@@ -12,14 +12,13 @@ const $SourceCodeInstance = z.instanceof(SourceCode)
 const $OptionalNumber = z.optional(z.number())
 const $Marker = z.instanceof(Marker)
 export class Cursor {
-    source: SourceCode
-    previous: byte|undefined
-    current: byte|undefined
-    next: byte|undefined
+    private source: SourceCode
+    protected previous: byte|undefined
+    protected current: byte|undefined
+    protected next: byte|undefined
+    protected location: Span = new Span(0,0)
 
     constructor(
-        public location: Span = new Span(0,0),
-
         source: SourceCode
     )  {
         let Result = $SourceCodeInstance.safeParse(source)
@@ -95,6 +94,15 @@ export class Cursor {
             return true
         }
         return false
+    }
+    public getPreviousCharacter(): Readonly<byte|undefined> {
+        return this.previous
+    }
+    public getCurrentCharacter(): Readonly<byte|undefined> {
+        return this.current
+    }
+    public getNextCharacter(): Readonly<byte|undefined> {
+        return this.next
     }
     public getCharacter(line: number, column: number): byte|undefined {
         if (line==undefined) {

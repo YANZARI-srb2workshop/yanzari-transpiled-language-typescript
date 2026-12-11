@@ -30,8 +30,8 @@ const $SourceCodeContent = z.object({
 export type SourceCodeContent = z.infer<typeof $SourceCodeContent>
 
 export class SourceCode {
-    filename: string|undefined;
-    content: SourceCodeContent;
+    public readonly filename: string|undefined;
+    public readonly content: SourceCodeContent;
 
     constructor(
         options: SourceCodeInterface

@@ -22,10 +22,10 @@ const $Token = z.object({
 
 type TokenKind = z.infer<typeof $TokenKind>
 export class Token {
-    kind = undefined;
-    token = undefined;
-    location = undefined;
-    extra = undefined;
+    protected kind = undefined;
+    protected token = undefined;
+    protected location = undefined;
+    public extra = undefined;
 
     constructor(options: Token) {
         let SafeResult = $Token.safeParse(options)
