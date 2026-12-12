@@ -4,8 +4,8 @@ import { ThrowError } from "../ZodUtils"
 const $Number = z.number()
 export class Span {
     constructor(
-        public line: number,
-        public column: number
+        public line: number = 0,
+        public column: number = 0
     ) {
         let $line = $Number.safeParse(line)
         let $column = $Number.safeParse(column)

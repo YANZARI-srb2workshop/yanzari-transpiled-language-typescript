@@ -11,6 +11,9 @@ const RANGE_MAX_VALUE = 255
 const $SourceCodeInstance = z.instanceof(SourceCode)
 const $OptionalNumber = z.optional(z.number())
 const $Marker = z.instanceof(Marker)
+
+// I can agree that Microsoft made the right call here by including `const`.
+// It fits perfectly for constants or things that don’t need to change.
 export class Cursor {
     private source: SourceCode
     protected previous: byte|undefined
@@ -35,16 +38,13 @@ export class Cursor {
             }
         }
     }
-    public advance(limit: number|undefined): void|null {
+    public advance(limit: number = 0): void|null {
         if (this.current==undefined && this.source.content.normalized[this.location.line+1]==undefined) {
             return null
         }
         let SafeResult = $OptionalNumber.safeParse(limit)
         if (SafeResult.success==false) {
             ThrowError(SafeResult)
-        }
-        if (limit==undefined) {
-            limit = 1
         }
         for (let _ = 1 ;_ < limit; _++) {
             let cur = this.current
@@ -104,13 +104,10 @@ export class Cursor {
     public getNextCharacter(): Readonly<byte|undefined> {
         return this.next
     }
-    public getCharacter(line: number, column: number): byte|undefined {
-        if (line==undefined) {
-		    line = 0
-        }
-        if (column==undefined) {
-            column = 0
-        }
+    public getCharacter(
+            line: number = 0,
+            column: number = 0
+        ): byte|undefined {
         let SafeResult = $OptionalNumber.safeParse(line)
         if (SafeResult.success==false) {
             ThrowError(SafeResult)
