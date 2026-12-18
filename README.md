@@ -10,7 +10,9 @@
 	<sup>By Yanzari</sup>
 </div>
 
-[![StarGazers Badge](https://img.shields.io/github/stars/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/stargazers) [![Forks Badge](https://img.shields.io/github/forks/t/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/forks) [![Commits Badge](https://img.shields.io/github/commit-activity/t/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/commits)
+[![StarGazers Badge](https://img.shields.io/github/stars/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/stargazers)
+[![Forks Badge](https://img.shields.io/github/forks/t/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/forks)
+[![Commits Badge](https://img.shields.io/github/commit-activity/t/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/commits)
 
 ## Description
 Based largely on C++, this programming language is intended to make modding for SRB2 easier to maintain.
