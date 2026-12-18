@@ -10,9 +10,10 @@
 	<sup>By Yanzari</sup>
 </div>
 
-[![StarGazers Badge](https://img.shields.io/github/stars/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/stargazers)
-[![Forks Badge](https://img.shields.io/github/forks/t/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/forks)
-[![Commits Badge](https://img.shields.io/github/commit-activity/t/YANZARI-srb2workshop/yanzari-transpiled-language)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/commits)
+[![Stars](https://img.shields.io/github/stars/YANZARI-srb2workshop/yanzari-transpiled-language?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/stargazers)
+[![Forks](https://img.shields.io/github/forks/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/forks)
+[![Commits](https://img.shields.io/github/commit-activity/t/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat&label=commits)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/commits/main)
+[![Last Commit](https://img.shields.io/github/last-commit/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/commits/main)
 
 ## Description
 Based largely on C++, this programming language is intended to make modding for SRB2 easier to maintain.
