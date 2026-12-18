@@ -15,6 +15,13 @@
     // "types": ["node"],
     // and npm install -D @types/node
 
+    // Module Resolution
+    "paths": {
+      "@src/*": ["./src/*"],
+      "@scanner/*": ["./src/Compiler/Scanner/*"],
+      "@parser/*": ["./src/Compiler/Parser/*"],
+    },
+
     // Other Outputs
     "sourceMap": false,
     "declaration": true,

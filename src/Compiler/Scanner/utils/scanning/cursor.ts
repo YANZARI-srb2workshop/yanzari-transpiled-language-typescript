@@ -139,20 +139,18 @@ export class Cursor {
         }
         return Line[this.location.column+column]
     }
-    // TODO
-    public matchACharacter(the_char_used_for_match: byte|undefined,the_char_to_match: byte): never {
-        throw new ToDo('not implemented yet')
+    public matchAChar(the_char_to_match: byte): boolean {
+        return this.current === the_char_to_match;
     }
-    // TODO
-    public matchRangeAChar(the_char_used_for_match: byte|undefined,start_range: byte,end_range: byte) {
-        throw new ToDo('not implemented yet')
+    public matchRangeAChar(start_range: byte, end_range: byte): boolean {
+        if (this.current === undefined) return false;
+        return this.current >= start_range && this.current <= end_range;
     }
-    // TODO
-    public matchOutOfRangeAChar(the_char_used_for_match: byte|undefined,start_range: byte,end_range: byte) {
-        throw new ToDo('not implemented yet')
+    public matchOutOfRangeAChar(start_range: byte, end_range: byte): boolean {
+        if (this.current === undefined) return false;
+        return this.current < start_range || this.current > end_range;
     }
-
     public newSpan() {
-        return new Span(this.location.line, this.location.column)
+        return new Span(this.location.line, this.location.column);
     }
 }

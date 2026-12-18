@@ -5,13 +5,8 @@ import { $byte } from "../../aliases"
 import { CommentSize, MiscellaneousTokenKinds, OperatorsTokenKinds, TokenDirection, TokenKinds } from "./enum"
 
 const $GenericToken = <Key extends TokenKinds = TokenKinds>(): z.ZodCustom<Key,Key> => z.custom<Key>((Key) => {
-    if (typeof Key!="string") {
-        return false
-    }
-    if (Object.values(TokenKinds).includes(Key)) {
-        return true
-    }
-    return false
+    const values = Object.values(TokenKinds);
+    return values.includes(Key as any);
 })
 
 const $TokenKind = <Category extends TokenKinds>() => z.object({
@@ -26,7 +21,7 @@ type TokenKind<Category extends TokenKinds = TokenKinds> = z.infer<ReturnType<ty
 
 const $Token = <Category extends TokenKinds = TokenKinds>() => z.object({
     kind: $TokenKind<Category>(),
-    token: z.array($byte),
+    token: z.optional(z.array($byte)),
     location: z.object({
         start: z.instanceof(Span),
         end: z.instanceof(Span)

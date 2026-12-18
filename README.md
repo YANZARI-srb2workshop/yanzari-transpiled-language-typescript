@@ -10,6 +10,8 @@
 	<sup>By Yanzari</sup>
 </div>
 
+![StarGazers Badge](https://img.shields.io/badge/2-blue?style=plastic&label=star&link=https%3A%2F%2Fgithub.com%2FYANZARI-srb2workshop%2Fyanzari-transpiled-language%2Fstargazers) ![Commits Badge](https://img.shields.io/badge/114-blue?style=plastic&label=star&link=https%3A%2F%2Fgithub.com%2FYANZARI-srb2workshop%2Fyanzari-transpiled-language%2Fcommits)
+
 ## Description
 Based largely on C++, this programming language is intended to make modding for SRB2 easier to maintain.
 The concept of its type system is inspired by TypeScript.
@@ -26,3 +28,13 @@ Feel free to study the code!
 It must be run on Node v26.13.1 (Bun 1.4.5) to work as expected.
 This repository may soon use AI to assist in writing code. for example, "Kimi", "Claude", or models from the "GPT" family.
 However, such instances must be indicated by using the "ai" prefix in commit titles.
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=yanzari-srb2workshop%2Fyanzari-transpiled-language-typescript&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yanzari-srb2workshop/yanzari-transpiled-language-typescript&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=yanzari-srb2workshop/yanzari-transpiled-language-typescript&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=yanzari-srb2workshop/yanzari-transpiled-language-typescript&type=date&legend=top-left" />
+ </picture>
+</a>
