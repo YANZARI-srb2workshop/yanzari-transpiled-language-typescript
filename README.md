@@ -13,7 +13,9 @@
 
 <div align="center">
 
-[![Stars](https://img.shields.io/github/stars/YANZARI-srb2workshop/yanzari-transpiled-language?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/stargazers) [![Forks](https://img.shields.io/github/forks/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/forks) [![Commits](https://img.shields.io/github/commit-activity/t/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat&label=commits)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/commits/main) [![Last Commit](https://img.shields.io/github/last-commit/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/commits/main)
+[![Stars](https://img.shields.io/github/stars/YANZARI-srb2workshop/yanzari-transpiled-language?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language/stargazers) [![Forks](https://img.shields.io/github/forks/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/forks)
+[![Commits](https://img.shields.io/github/commit-activity/t/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat&label=commits)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/commits/main) [![Last Commit](https://img.shields.io/github/last-commit/YANZARI-srb2workshop/yanzari-transpiled-language-typescript?style=flat)](https://github.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript/commits/main)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/YANZARI-srb2workshop/yanzari-transpiled-language-typescript)
 
 </div>
 
