@@ -1,5 +1,5 @@
 {
-  "name": "yanzari-transpiled-language",
+  "name": "@yanzari-srb2workshop/yanzari-transpiled-language",
   "version": "0.0.1",
   "description": "my programming language that will transpile to SRB2 Lua.",
   "keywords": [
@@ -34,7 +34,7 @@
   "allowScripts": {
     "bun@1.4.5": true
   },
-  "private": true,
+  "private": false,
   "devDependencies": {
     "@types/bun": "latest"
   },
