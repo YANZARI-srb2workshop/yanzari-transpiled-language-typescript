@@ -145,11 +145,7 @@ function readIconFile(data: Buffer): Buffer[] {
     const size = readU32(data, entry + 8);
     const offset = readU32(data, entry + 12);
 
-    if (
-      size === 0 ||
-      offset < 6 + count * 16 ||
-      offset + size > data.length
-    ) {
+    if (size === 0 || offset < 6 + count * 16 || offset + size > data.length) {
       fail(`Invalid ICO image entry ${i}.`);
     }
 
@@ -183,10 +179,7 @@ function parsePE(data: Buffer) {
 
   const is64 = magic === 0x20b;
   const directoryOffset = optional + (is64 ? 112 : 96);
-  const numberOfDirectories = readU32(
-    data,
-    optional + (is64 ? 108 : 92),
-  );
+  const numberOfDirectories = readU32(data, optional + (is64 ? 108 : 92));
 
   if (numberOfDirectories <= 2) {
     fail("PE does not have a resource data directory.");
@@ -206,8 +199,7 @@ function parsePE(data: Buffer) {
     const offset = sectionTable + i * 40;
 
     sections.push({
-      name: data.toString("ascii", offset, offset + 8)
-        .replace(/\0.*$/, ""),
+      name: data.toString("ascii", offset, offset + 8).replace(/\0.*$/, ""),
       virtualSize: readU32(data, offset + 8),
       virtualAddress: readU32(data, offset + 12),
       rawSize: readU32(data, offset + 16),
@@ -218,18 +210,16 @@ function parsePE(data: Buffer) {
   const rsrcSection = sections.find(
     (section) =>
       resourceRva >= section.virtualAddress &&
-      resourceRva < section.virtualAddress +
-        Math.max(section.virtualSize, section.rawSize),
+      resourceRva <
+        section.virtualAddress + Math.max(section.virtualSize, section.rawSize),
   );
 
-  if (!rsrcSection || rsrcSection==undefined) {
+  if (!rsrcSection || rsrcSection == undefined) {
     throw new Error("Cannot locate resource section.");
   }
 
   const rsrcOffset =
-    rsrcSection.rawPointer +
-    resourceRva -
-    rsrcSection.virtualAddress;
+    rsrcSection.rawPointer + resourceRva - rsrcSection.virtualAddress;
 
   function rvaToOffset(rva: number): number {
     if (rsrcSection && rva < rsrcSection.virtualAddress) {
@@ -237,9 +227,7 @@ function parsePE(data: Buffer) {
     }
 
     const section = sections.find(
-      (s) =>
-        rva >= s.virtualAddress &&
-        rva < s.virtualAddress + s.rawSize,
+      (s) => rva >= s.virtualAddress && rva < s.virtualAddress + s.rawSize,
     );
 
     if (!section) fail(`Cannot map RVA 0x${rva.toString(16)}.`);
@@ -338,10 +326,7 @@ interface DirectoryRecord {
   entries: [ResourceKey, ResourceNode][];
 }
 
-function serializeResources(
-  tree: ResourceNode,
-  sectionRva: number,
-): Buffer {
+function serializeResources(tree: ResourceNode, sectionRva: number): Buffer {
   let cursor = 0;
 
   const directories: DirectoryRecord[] = [];
@@ -357,8 +342,8 @@ function serializeResources(
   function collect(node: ResourceNode): void {
     if (node.leaf) return;
 
-    const entries = [...node.children.entries()].sort(
-      ([a], [b]) => keyOrder(a, b),
+    const entries = [...node.children.entries()].sort(([a], [b]) =>
+      keyOrder(a, b),
     );
 
     const offset = allocate(16 + entries.length * 8, 4);
@@ -367,10 +352,7 @@ function serializeResources(
 
     for (const [key, child] of entries) {
       if (typeof key === "string" && !strings.has(key)) {
-        strings.set(
-          key,
-          allocate(2 + Buffer.byteLength(key, "utf16le"), 2),
-        );
+        strings.set(key, allocate(2 + Buffer.byteLength(key, "utf16le"), 2));
       }
 
       if (!child.leaf) collect(child);
@@ -428,11 +410,7 @@ function serializeResources(
         ? leaves.find((item) => item.leaf === child.leaf)!.descriptor
         : directories.find((item) => item.node === child)!.offset;
 
-      writeU32(
-        output,
-        entry + 4,
-        child.leaf ? target : 0x80000000 | target,
-      );
+      writeU32(output, entry + 4, child.leaf ? target : 0x80000000 | target);
     });
   }
 
@@ -454,20 +432,15 @@ function serializeResources(
   return output.subarray(0, cursor);
 }
 
-function replaceIcons(
-  tree: ResourceNode,
-  ico: Buffer,
-): void {
+function replaceIcons(tree: ResourceNode, ico: Buffer): void {
   const icons = readIconFile(ico);
 
   const oldGroup = getNode(tree, RT_GROUP_ICON);
   const firstGroup = oldGroup.children.values().next().value as
-    | ResourceNode
-    | undefined;
+    ResourceNode | undefined;
 
   const firstLanguage = firstGroup?.children.keys().next().value;
-  const language =
-    typeof firstLanguage === "number" ? firstLanguage : 0;
+  const language = typeof firstLanguage === "number" ? firstLanguage : 0;
 
   // Remove all previous icon resources.
   tree.children.delete(RT_ICON);
@@ -479,7 +452,6 @@ function replaceIcons(
   writeU16(iconGroup, 4, icons.length);
 
   for (let i = 0; i < icons.length; i++) {
-
     const icon = icons[i];
 
     if (!icon) {
@@ -495,26 +467,18 @@ function replaceIcons(
     writeU32(iconGroup, entry + 8, icon.length);
     writeU16(iconGroup, entry + 12, i + 1);
 
-    setLeaf(
-      tree,
-      [RT_ICON, i + 1, language],
-      {
-        bytes: icon,
-        codePage: 0,
-        reserved: 0,
-      },
-    );
-  }
-
-  setLeaf(
-    tree,
-    [RT_GROUP_ICON, 1, language],
-    {
-      bytes: iconGroup,
+    setLeaf(tree, [RT_ICON, i + 1, language], {
+      bytes: icon,
       codePage: 0,
       reserved: 0,
-    },
-  );
+    });
+  }
+
+  setLeaf(tree, [RT_GROUP_ICON, 1, language], {
+    bytes: iconGroup,
+    codePage: 0,
+    reserved: 0,
+  });
 }
 
 function patchPE(input: Buffer, ico: Buffer): Buffer {
@@ -541,22 +505,17 @@ function patchPE(input: Buffer, ico: Buffer): Buffer {
 
   const newRawPointer = align(input.length, fileAlignment);
 
-  const sectionContent = serializeResources(
-    tree,
-    newVirtualAddress,
-  );
+  const sectionContent = serializeResources(tree, newVirtualAddress);
 
   const rawSize = align(sectionContent.length, fileAlignment);
 
   const newSectionHeader = pe.sectionTable + pe.sectionCount * 40;
-  const firstRaw = Math.min(
-    ...pe.sections.map((s) => s.rawPointer),
-  );
+  const firstRaw = Math.min(...pe.sections.map((s) => s.rawPointer));
 
   if (newSectionHeader + 40 > firstRaw) {
     fail(
       "No room for another PE section header. " +
-      "Cannot safely patch this executable.",
+        "Cannot safely patch this executable.",
     );
   }
 
@@ -596,11 +555,7 @@ function patchPE(input: Buffer, ico: Buffer): Buffer {
   );
 
   // SizeOfInitializedData.
-  writeU32(
-    output,
-    pe.optional + 8,
-    readU32(input, pe.optional + 8) + rawSize,
-  );
+  writeU32(output, pe.optional + 8, readU32(input, pe.optional + 8) + rawSize);
 
   // CheckSum must be recalculated or zeroed.
   writeU32(output, pe.optional + 64, 0);
@@ -612,9 +567,7 @@ function main(): void {
   const [inputPath, icoPath, outputPath] = Bun.argv.slice(2);
 
   if (!inputPath || !icoPath || !outputPath) {
-    fail(
-      "Usage: bun icon-patcher.ts <input.exe> <icon.ico> <output.exe>",
-    );
+    fail("Usage: bun icon-patcher.ts <input.exe> <icon.ico> <output.exe>");
   }
 
   if (!fs.existsSync(inputPath)) fail("Input EXE not found.");

@@ -19,7 +19,7 @@
     "paths": {
       "@src/*": ["./src/*"],
       "@scanner/*": ["./src/Compiler/Scanner/*"],
-      "@parser/*": ["./src/Compiler/Parser/*"],
+      "@parser/*": ["./src/Compiler/Parser/*"]
     },
 
     // Other Outputs
@@ -46,6 +46,6 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
+    "skipLibCheck": true
   }
 }

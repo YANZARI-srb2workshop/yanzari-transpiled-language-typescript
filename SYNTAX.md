@@ -1,260 +1,165 @@
 # Syntax
+
 This is the language's syntax. \
 I was inspired by C++.
 
 I styled it in a way that's similar to C++, but it also incorporates elements of Python, Java, and Lua (obviously).
 
-## Functions
-```ytl
-		// Single Return
-
-		int foo(int v1,int v2) {
-				return v1+v2
-		}
-		// Multiple Returns
-
-		int,int foo2(int v1,...) {
-				any[] me = [...]
-				number[] you
-				for (k,v) in ipairs(me) {
-						you:insert(k)
-				} 
-				return table->unpack(you)
-		}
-		// Call
-
-		print(foo(1,2))
-```
-
 ## Variables
-> supports Unicode characters.
-to initialize a variable:
+
+Variables are the most important part of the language, \
+as they can hold values ​​such as tables, text, numbers, or even complex structures.
+
+### Definition
+
+#### Integer
+
 ```ytl
-		int me1 // integer (signed 32bits)
-		float me2 // fixed point
-		string me3 // string
-		int16 me4 // 16bits integer
-		uint16 me5 // unsigned 16bits integer
-		auto me6 = "string" // now its string
-```
-if you want to assign a value later:
-```ytl
-		me1 = 1
-		me2 = 2.3
-		me3 = "hello" // string is immutable
-		me4 = -40
-		me5 = 10
-		me6 = 0b00001111 // error
+	int var_name = 0
 ```
 
-## Types of Numbers
+SRB2 blua limits to int32.
+
 ```ytl
-		1 // integer
-		2.3 // float
-		1e2 // exponent
-		0b01010101 // binary
-		0xFF // hexadecimal
-		0o12 // octal
+	int64 var_name = 0
 ```
 
-## Types of Strings
+In SRB2 Lua (or 32-bit Lua), it creates two 32-bit integers.
+
+#### Float
+
 ```ytl
-		"string" // string
-		'string' // string
-		"""
-				Fine
-		""" // Long String
-		'''
-				Fine
-		''' // Long String
-		`Day` // Template
+	float var_name = 0.0
 ```
 
-## Classes
-without Inheritance:
-```ytl
-		class Point {
-		private:
-				float x;
-				float y;
-		public:
-				constructor new(float x, float y) { // Constructor
-						self->x = x
-						self->y = y
-				}
-				void print() {
-						System.out->println("Point")
-						System.out->println(self->x)
-						System.out->println(self->y)
-				}
-		}
-```
-with Inheritance:
-```ytl
-		class CustomPoint: Point {
-		public:
-				void print() {
-						System.out->println('CustomPoint')
-						System.out->println(self->x)
-						System.out->println(self->y)
-				}
-		}
-```
-dataclass:
-```ytl
-    dataclass Span {
-      int x;
-      int y;
-    }
+In SRB2 Lua, it’s not a true float; it’s a fixed-point number.
+To check whether it’s a fixed-point number or a float:
 
-		dataclass InventaryEntry {
-      int id;
-      string category;
-      Span position;
-      int number_of_items;
-    }
-
-    class Inventary {
-      InventaryEntry[] items;
-    }
+```ytl
+	var_name.isFloat()
 ```
 
-## Switch
+`isFloat()` returns true or false,
+depending on whether it is an actual float or not.
+
+#### String
+
 ```ytl
-int day = 4;
-string cout
-switch (day) {
-	case 1:
-		cout = "Monday";
-		break;
-	case 2:
-		cout = "Tuesday";
-		break;
-	case 3:
-		cout = "Wednesday";
-		break;
-	case 4:
-		cout = "Thursday";
-		break;
-	case 5:
-		cout = "Friday";
-		break;
-	case 6:
-		cout = "Saturday";
-		break;
-	case 7:
-		cout = "Sunday";
-		break;
-}
-System.out->println(cout)
+	char[] var_name = ""
 ```
 
-## If
+But be careful: do not include the null byte (byte 0) at the end. \
+To get only the bytes of the string, use this:
+
 ```ytl
-int age = 20;
-boolean isCitizen = true;
+	byte[] var_name = ""
+```
 
-if (age >= 18) {
-	System.out->println("Old enough to vote.\n");
+### Boolean
 
-	if (isCitizen) {
-		System.out->println("And you are a citizen, so you can vote!\n");
-	} else {
-		System.out->println("But you must be a citizen to vote.\n");
+for false:
+
+```ytl
+	bool var_name = 0
+```
+
+for true:
+
+```ytl
+	bool var_name = 1
+```
+
+### Dictionary
+
+```ytl
+	dict var_name = {}
+```
+
+if you want it with content inside:
+
+```ytl
+	dict var_name = {
+		key: value
 	}
-} else {
-	System.out->println("Not old enough to vote.\n");
-}
-
 ```
 
-## Enum
+`key` must be:
+
+- not `null`
+- not `undefined`
+- not `never`
+- not `void`
+
+`value` can be anything.
+
+### Array
+
 ```ytl
-enum Level {
-	LOW,
-	MEDIUM,
-	HIGH
-}; 
+	value[] var_name = []
 ```
 
-## While
-```ytl
-int countdown = 3;
+`value` must be:
 
-while (countdown > 0) {
-	cout << countdown << "\n";
-	countdown--;
-}
+- not `null`
+- not `undefined`
+- not `never`
+- not `void`
+
+### Usage
+
+```ytl
+	var_name = value
 ```
 
-## Break
+## Class
+
 ```ytl
-int i = 0;
-while (i < 10) {
-	System.out->println(i);
-	i++;
-	if (i == 4) {
-		break;
+class Class_Name {
+	int field = 1
+	constructor(
+		public param: type
+	) {
+	}
+	function fun(param: type) -> boolean {
+		return true
 	}
 }
 ```
 
-## Continue
 ```ytl
-int i = 0;
-while (i < 10) {
-	if (i == 4) {
-		i++;
-		continue;
+class Class_Name extends Super_Class_Name {
+	int field
+	function fun(param: type) -> boolean {
+		super()
+		return true
 	}
-	System.out->println(i);
-	i++;
 }
 ```
 
-## Namespace
 ```ytl
-namespace YTL {
-	int x = 42;
+class Class_Name implements Interface_Name {
+	int field = 1
+	function fun(param: type) -> boolean {
+		return true
+	}
 }
 ```
 
-## Imports
 ```ytl
-import * from "me.ytl" as me
-import i_like_potato from "you.ytl"
-// ...
-```
-
-## Exports
-```ytl
-// ...
-export {
-		me,
-		you,
-		us
+public class Class_Name {
+	protected int field = 1
+	private function fun(param: type) -> boolean {
+		return true
+	}
 }
 ```
 
-## Typing
-If you want to type a variable using Generics:
+### Usage
+
 ```ytl
-		Box<int> me
-		Box<string> you
-		Box<boolean> you_cant_beat_us
-```
-If you want to type a class using Generics:
-```ytl
-template<T>
-struct Box {
-		T value;
-};
+	var_name = new Class_name(params)
 ```
 
-## Metaprogramming
-```ytl
-@cpp_dont_have_that(1,"hehe")
-int lets_test() {
-		return 1+1
-}
-```
+## Todo
+
+> More of Syntax Documentation

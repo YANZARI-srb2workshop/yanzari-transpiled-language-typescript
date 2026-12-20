@@ -1,23 +1,30 @@
 import * as z from "zod";
 import { Rule } from "../utils/scanning/rules";
 import { StartRule } from "./points/start";
+import { EndRule } from "./points/end";
 
-const _LiteralRules: [
-    'StartOfFile',
-    'EndOfFile',
-    'Unknown'
-] = [
-    'StartOfFile',
-    'EndOfFile',
-    'Unknown'
-]
-const $LiteralRules = z.enum(_LiteralRules)
-type LiteralRules = z.infer<typeof $LiteralRules>
-const $Rules = z.map(
-    z.union([z.number(),$LiteralRules]),
-    z.instanceof(Rule)
-)
-type Rules = z.infer<typeof $Rules>
+const _LiteralRules: ["StartOfFile", "EndOfFile", "Unknown"] = [
+  "StartOfFile",
+  "EndOfFile",
+  "Unknown",
+];
+const $LiteralRules = z.enum(_LiteralRules);
+type LiteralRules = z.infer<typeof $LiteralRules>;
+const $Rules = z.map(z.union([z.number(), $LiteralRules]), z.instanceof(Rule));
+type Rules = z.infer<typeof $Rules>;
 
-var ImpRules: Rules = new Map()
-ImpRules.set("StartOfFile", StartRule)
+/**
+ * This object contains all the Scanner rules.
+ *
+ * contains these Rules:
+ * - StartOfFile: {@link Rule}
+ * - EndOfFile: {@link Rule}
+ * @see Rule to understand how rules are created
+ * @see Rules to understand the typing
+ */
+var ImpRules: Rules = new Map();
+ImpRules.set("StartOfFile", StartRule);
+ImpRules.set("EndOfFile", EndRule);
+export {
+  ImpRules as Rules
+}

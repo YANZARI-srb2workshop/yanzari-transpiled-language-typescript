@@ -3,72 +3,62 @@ module.exports = {
   breaklineChar: `\\`,
   types: [
     {
-      value: 'added',
-      name: 'added',
+      value: "added",
+      name: "added",
     },
     {
-      value: 'fixed',
-      name: 'fixed',
+      value: "fixed",
+      name: "fixed",
     },
     {
-      value: 'changed',
-      name: 'changed',
+      value: "changed",
+      name: "changed",
     },
     {
-      value: 'removed',
-      name: 'removed',
+      value: "removed",
+      name: "removed",
     },
     {
-      value: 'refactored',
-      name: 'refactored',
+      value: "refactored",
+      name: "refactored",
     },
     {
-      value: 'improved',
-      name: 'improved',
+      value: "improved",
+      name: "improved",
     },
     {
-      value: 'cleanup',
-      name: 'cleaned',
+      value: "cleanup",
+      name: "cleaned",
     },
     {
-      value: 'i-forgot',
-      name: 'i forgot',
+      value: "i-forgot",
+      name: "i forgot",
     },
     {
-      value: 'initialize-the-repo',
-      name: 'init'
+      value: "initialize-the-repo",
+      name: "init",
     },
   ],
 
   formatMessageCB: ({ type, markBreaking, subject, body }) => {
-    if (markBreaking.length>0) {
+    if (markBreaking.length > 0) {
       return `breaking-changes|${type}: ${subject}
 
-${body}`
+${body}`;
     }
     return `${type}: ${subject}
 
-${body}`
+${body}`;
   },
 
-  allowBreakingChanges: [
-    "added",
-    "changed",
-    "fixed",
-    "removed"
-  ],
+  allowBreakingChanges: ["added", "changed", "fixed", "removed"],
   markBreakingChangeMode: true,
 
   messages: {
     body: `Provide a LONGER description of the change (optional). Use "\\" to break new line:
 `,
-    markBreaking: 'Is any BREAKING CHANGE (optional)?',
+    markBreaking: "Is any BREAKING CHANGE (optional)?",
   },
 
-  skipQuestions: [
-    'scope',
-    'breaking',
-    'footerPrefix',
-    'footer',
-  ],
-}
+  skipQuestions: ["scope", "breaking", "footerPrefix", "footer"],
+};
