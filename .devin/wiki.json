@@ -1,0 +1,154 @@
+{
+  "repo_notes": [
+    {
+      "content": ""
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "High-level introduction to Yanzari's Transpiled Language (YTL), its goal of transpiling C++/TypeScript-inspired syntax into optimized SRB2 Lua/Luau/MoonScript, and the overall compiler architecture, linking to child pages for syntax and setup details.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Language Specification & Syntax",
+      "purpose": "Detailed reference of the YTL language grammar defined in SYNTAX.md, covering functions, primitive and auto-inferred types, numeric and string literals, classes and dataclasses, control flow, namespaces/modules, generics/templates, and metaprogramming annotations.",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Getting Started & Development Setup",
+      "purpose": "Development environment setup, Node/Bun runtime requirements, package.json scripts and dependencies, TypeScript/JavaScript compiler configuration, commit conventions, and git ignore rules.",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+        "title": "Installation",
+        "purpose": "Demonstrate the project installation process using GitHub Packages, helping beginners get set up.",
+        "parent": "Overview",
+        "page_notes": [
+            {
+                "content": ""
+            }
+        ]
+    },
+    {
+      "title": "Compiler Core & Ingestion",
+      "purpose": "Overview of the foundational compiler layers—from raw source ingestion to shared data types, spans, and runtime Zod validation—linking to child pages for implementation details.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Source Code Ingestion & Normalization",
+      "purpose": "Deep dive into the SourceCode class, Zod input validation, and the byte-level normalization pipeline (StringToByteArray in Arrayizer.ts and ByteArrayTo2DByteArray in Liner.ts), along with its unit tests.",
+      "parent": "Compiler Core & Ingestion",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Shared Primitives, Spans & Zod Validation",
+      "purpose": "Documentation of shared compiler building blocks: byte and recursive type aliases ($byte, byte, primitives, everything), 2D source coordinate tracking (Span), centralized Zod error throwing (ZodUtils), and the CLI placeholder entrypoint.",
+      "parent": "Compiler Core & Ingestion",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Lexical Scanner",
+      "purpose": "Overview of the lexical analysis subsystem (src/Compiler/Scanner/), explaining how normalized source code is traversed and converted into validated token streams, linking to child pages for engine, cursor, and token details.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Scanner Engine & Rule Pipeline",
+      "purpose": "Detailed breakdown of the Scanner class, the runRules async generator loop, the Rule class lifecycle (enter, loop, exit), and the registered rule modules (rules/index.ts and StartRule).",
+      "parent": "Lexical Scanner",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Cursor Traversal & Backtracking",
+      "purpose": "In-depth guide to the Cursor class's sliding character window (previous, current, next), line/column advancement, EOL/EOF detection, relative lookahead (getCharacter), range matching, and Marker-based backtracking.",
+      "parent": "Lexical Scanner",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Tokens, Enums & Error Handling",
+      "purpose": "Reference for the Token class, composable Zod token schemas ($GenericToken, $TokenKind, $Token), token category/operator/direction enums, and the ErrorBucket syntax error and warning accumulator.",
+      "parent": "Lexical Scanner",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Target Representations & Build Tooling",
+      "purpose": "Overview of downstream compiler representations (CST, AST, Parser) and the cross-platform binary compilation and packaging workflow, linking to child pages.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Concrete Syntax Tree (CST) & Planned Phases",
+      "purpose": "Documentation of the Lua CST type definitions (LuaString, LuaIdentifier, LuaNumber, LuaTable, LuaUserdata, etc.) and the scaffolded directories for Luau, MoonScript, AST, Parser, and compiler Errors.",
+      "parent": "Target Representations & Build Tooling",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Cross-Platform Compilation & Icon Patching",
+      "purpose": "Explanation of compile.sh for building standalone Linux, Windows, and macOS executables via Bun, and how src/Scripts/patch-icon.ts parses and patches Windows PE resource sections to embed imgs/icon.ico.",
+      "parent": "Target Representations & Build Tooling",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Glossary",
+      "purpose": "Comprehensive definitions of codebase-specific terms, abbreviations, and domain concepts (YTL, SRB2, SourceCode, Cursor, Span, Marker, Rule, Token, ErrorBucket, CST, $byte, PE resource patching, etc.) with code pointers.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    }
+  ]
+}
