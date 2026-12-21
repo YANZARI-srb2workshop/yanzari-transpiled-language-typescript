@@ -1,7 +1,6 @@
 import * as z from "zod";
-import { type byte } from "../../aliases";
-import { isThisTypeNode } from "typescript/unstable/ast";
-import { ThrowError } from "../../ZodUtils";
+import { type byte } from "../../aliases.ts";
+import { ThrowError } from "../../ZodUtils/index.ts";
 
 // Carriage Return
 const CR: number = 13;

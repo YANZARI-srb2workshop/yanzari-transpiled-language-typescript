@@ -1,13 +1,13 @@
 import * as z from "zod";
-import { $byte, type byte, type everything, type primitives } from "../aliases";
-import { SourceCode } from "../SourceCode/init";
-import { ErrorBucket } from "./utils/handling/errors";
-import { Cursor } from "./utils/scanning/cursor";
-import { Token } from "./utils/token";
-import { ThrowError } from "../ZodUtils";
-import type { TokenKinds } from "./utils/enum";
-import type { TokenFlags } from "typescript/unstable/ast";
-import { Rule } from "./utils/scanning/rules";
+import { $byte, type byte, type everything, type primitives } from "../aliases.ts";
+import { SourceCode } from "../SourceCode/init.ts";
+import { ErrorBucket } from "./utils/handling/errors.ts";
+import { Cursor } from "./utils/scanning/cursor.ts";
+import { Token } from "./utils/token.ts";
+import { ThrowError } from "../ZodUtils/index.ts";
+import type { TokenKinds } from "./utils/enum.ts";
+import { Rule } from "./utils/scanning/rules.ts";
+import { assert } from "../Shared/assert.ts";
 //import { Rules } from "./rules";
 
 const MAX_OUTPUT_POS = 256;
@@ -37,8 +37,8 @@ function* runRule(
   callback: (options: {
     base: Scanner;
     token?: Token | boolean | null;
-  }) => Generator<ScannerRuleProducing,void,void>,
-): Generator<ScannerRuleProducing,boolean,void> {
+  }) => Generator<ScannerRuleProducing,void,void>|Generator<never,void,unknown>,
+): Generator<ScannerRuleProducing,boolean,void>|boolean {
   let entered: boolean;
   let token: Token | boolean | null;
 
@@ -50,7 +50,10 @@ function* runRule(
         ThrowError(safeResult)
       }
     }
-    yield* callback({ base: base, token: token });
+    var Result = callback({ base: base, token: token });
+    if (typeof Result.next()=="object") {
+      yield* callback({ base: base, token: token });
+    }
     base.token = [];
     return true;
   }
@@ -72,7 +75,7 @@ export class Scanner {
   public cursor: Cursor;
   public tokens: Token[][] = [[]];
   public token: byte[] = [];
-  private current_output_pos: number = 1;
+  private current_output_pos: number = 0;
   public states: (string | Map<primitives, primitives>)[] = [];
   public extra: everything = {};
   public errors: ErrorBucket = new ErrorBucket([], "SyntaxError");
@@ -131,51 +134,122 @@ export class Scanner {
     this.tokens[this.current_output_pos]?.push(token);
   }
 
-  public async *runRules(): AsyncGenerator<
-    ScannerRuleProducing,
-    ScannerRuleProduced,
-    void
-  > {
-    if (this.rules.size <= 0) {
-      return {
-        output: null,
-        number_of_tokens: 0,
-        number_of_unknown_characters: 0,
-        ended: true,
-      };
-    }
-    let thisScanner = this;
-    function* RuleCallback(options: {base: Scanner, token?: Token|boolean|null}): Generator<ScannerRuleProducing,void,void> {
-			if (options.token!=null && typeof options.token!="boolean") {
-				let safeResult = z.instanceof(Token).safeParse(options.token)
+  public async runRules() {
+    let thisOutsideRunRules = this
+    let Times = 0
+    let Ended = false
+    return async function* inner(): AsyncGenerator<
+      ScannerRuleProducing,
+      ScannerRuleProduced,
+      void
+    > {
+      Times += 1
+      var thisScanner = thisOutsideRunRules
+      if (thisScanner.rules.size <= 0) {
+        return {
+          output: null,
+          number_of_tokens: 0,
+          number_of_unknown_characters: 0,
+          ended: true,
+        };
+      }
+      function* RuleCallback(options: {base: Scanner, token?: Token|boolean|null}): Generator<ScannerRuleProducing,void,void> {
+        if (options.token!=null && typeof options.token!="boolean") {
+          let safeResult = z.instanceof(Token).safeParse(options.token)
+          if (safeResult.success==false) {
+            ThrowError(safeResult)
+          }
+          
+          number_of_tokens=number_of_tokens+1
+          yield {
+            token: options.token,
+            ended: false
+          }
+          thisScanner.emitToken(options.token)
+        }
+      }
+      var stop_the_scanner: boolean = false
+      function* UnknownRuleCallback(options: {base: Scanner, token?: Token|boolean|null}): Generator<never,void,unknown> {
+        let safeResult = z.nullable(z.boolean()).safeParse(options.token)
         if (safeResult.success==false) {
           ThrowError(safeResult)
         }
-				
-				number_of_tokens=number_of_tokens+1
-        yield {
-					token: options.token,
-					ended: false
-				}
-        thisScanner.emitToken(options.token)
+        if (options.token==true
+        || options.token==null) {
+          stop_the_scanner = true
+        } else {
+          stop_the_scanner = false
+        }
       }
-    }
-    let number_of_tokens = 0;
-    let number_of_unknown_characters = 0;
-    if (this.rules.get("StartOfFile")!=undefined) {
-      let result = runRule(this,this.rules.get("StartOfFile"), RuleCallback).next()
-      if (!result.done) {
-        yield result.value
+      let number_of_tokens = 0;
+      let number_of_unknown_characters = 0;
+      if (Times==1) {
+        if (thisScanner.rules.get("StartOfFile")!=undefined) {
+          let ExecStartRule: boolean|Generator<ScannerRuleProducing,boolean,void>|IteratorResult<ScannerRuleProducing, boolean> = runRule(thisScanner,thisScanner.rules.get("StartOfFile"), RuleCallback)
+          if (typeof ExecStartRule!="boolean") {
+            let result = ExecStartRule.next()
+            ExecStartRule.next()
+            if (!result.done) {
+              yield result.value
+            }
+          }
+        }
       }
-    }
-    /* Wrong Loop */
-    /* I Vibecoded (With Nemotron) the loop, sorry! */
+      while (true) {
+        var passed = false
+        let BreakingCrossFunction: boolean = false
+        thisScanner.rules.forEach((rule) => {
+          var ended: boolean|IteratorResult<ScannerRuleProducing, boolean>|Generator<ScannerRuleProducing,boolean,void> = runRule(thisScanner,rule,RuleCallback)
+          if (typeof ended!="boolean") {
+            ended = ended.next()
+          }
+          if (ended==true) {
+            passed = true
+            BreakingCrossFunction = true
+            return
+          }
+        })
+        if (BreakingCrossFunction) {
+          break
+        }
+        if (thisScanner.cursor.isEOF()) {
+          if (Ended) {
+            break
+          }
+          if (typeof thisScanner.rules.get("EndOfFile")!="undefined") {
+            let ExecEndRule = runRule(thisScanner,thisScanner.rules.get("EndOfFile"),RuleCallback)
+            if (typeof ExecEndRule!="boolean") {
+              let yieldresult = ExecEndRule.next()
+              ExecEndRule.next()
+              if (typeof yieldresult.value!="boolean") {
+                Ended = true
+                yield yieldresult.value
+              }
+            }
+          }
+          break
+        }
+        if (passed==false) {
+          if (thisScanner.rules.get("Unknown")!=undefined) {
+            number_of_unknown_characters += 1
+            /////////////////////////////////
 
-    return {
-      output: this.tokens,
-      number_of_tokens,
-      number_of_unknown_characters,
-      ended: true,
-    };
+            var can_break = runRule(thisScanner,thisScanner.rules.get("Unknown"),UnknownRuleCallback)
+            assert(can_break==true,"The result of the 'unknown' function must be a true.")
+            if (stop_the_scanner) {
+              break
+            }
+          } else {
+            break
+          }
+        }
+      }
+      return {
+        output: thisScanner.tokens,
+        number_of_tokens,
+        number_of_unknown_characters,
+        ended: true,
+      };
+    }
   }
 }

@@ -1,8 +1,8 @@
 import * as z from "zod";
-import { type byte } from "../aliases";
-import { StringToByteArray } from "./utils/Arrayizer";
-import { ByteArrayTo2DByteArray } from "./utils/Liner";
-import { ThrowError } from "../ZodUtils";
+import { type byte } from "../aliases.ts";
+import { StringToByteArray } from "./utils/Arrayizer.ts";
+import { ByteArrayTo2DByteArray } from "./utils/Liner.ts";
+import { ThrowError } from "../ZodUtils/index.ts";
 
 export type SourceCodeContentText = byte[][];
 const $SourceCodeInterface = z.object({

@@ -1,4 +1,4 @@
-import { type byte } from "../../aliases";
+import { type byte } from "../../aliases.ts";
 
 // String To Byte Array
 export function StringToByteArray(text: string): byte[] {
