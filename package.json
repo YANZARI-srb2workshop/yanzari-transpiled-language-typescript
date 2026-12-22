@@ -29,6 +29,7 @@
     "bun": "^1.4.5",
     "bun-types": "^1.4.5",
     "commander": "^15.1.0",
+    "semver": "^7.8.6",
     "typescript": "^7"
   },
   "allowScripts": {
@@ -36,7 +37,8 @@
   },
   "private": false,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/semver": "^7.8.0"
   },
   "peerDependencies": {
     "typescript": "^7"

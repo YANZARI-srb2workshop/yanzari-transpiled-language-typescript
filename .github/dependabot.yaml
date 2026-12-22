@@ -1,0 +1,18 @@
+version: 2
+
+updates:
+  - package-ecosystem: bun
+    directory: "/"
+
+    schedule:
+      interval: day
+      time: "13:00"
+      timezone: "America/Bahia"
+  
+  - package-ecosystem: npm
+    directory: "/"
+
+    schedule:
+      interval: day
+      time: "13:35"
+      timezone: "America/Bahia"
