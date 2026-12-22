@@ -5,7 +5,7 @@ updates:
     directory: "/"
 
     schedule:
-      interval: day
+      interval: daily
       time: "13:00"
       timezone: "America/Bahia"
   
@@ -13,6 +13,6 @@ updates:
     directory: "/"
 
     schedule:
-      interval: day
+      interval: daily
       time: "13:35"
       timezone: "America/Bahia"
