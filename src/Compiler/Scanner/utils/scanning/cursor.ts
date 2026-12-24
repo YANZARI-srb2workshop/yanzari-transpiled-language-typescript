@@ -47,7 +47,7 @@ export class Cursor {
     if (SafeResult.success == false) {
       ThrowError(SafeResult);
     }
-    for (let _ = 1; _ < limit; _++) {
+    for (let _ = 0; _ <= limit; _++) {
       let cur = this.current;
       let jumplines: number = 0;
       if (cur == undefined) {

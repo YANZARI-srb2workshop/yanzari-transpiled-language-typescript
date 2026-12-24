@@ -7,21 +7,32 @@ let enter = function (base: Scanner): boolean {
   return true;
 };
 let loop = function (base: Scanner): boolean {
-    var Position = base.cursor.newSpan()
-    base.errors.emit({
-        text: 'Unknown character.',
-        location: {
-            start: Position,
-            ['end']: Position
-        }
-    })
-    base.cursor.advance()
-    return false
+  var Position = base.cursor.newSpan()
+  base.errors.emit({
+      text: 'Unknown character.',
+      location: {
+          start: Position,
+          ['end']: Position
+      }
+  })
+  base.cursor.advance()
+  base.emitToken(new Token({
+      kind: {
+        category: TokenKinds.Diagnostic,
+      },
+      location: {
+        start: Position,
+        end: Position,
+      },
+      extra: {
+        type: "unknown-character"
+      }
+  }));
+  return false
 };
 
 const ModuleRule = new Rule({
   enter: enter,
-  loop: loop,
-  exportable: [TokenKinds.StartOfFile],
+  loop: loop
 });
 export { ModuleRule as UnknownRule };

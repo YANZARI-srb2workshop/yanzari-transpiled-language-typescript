@@ -24,6 +24,7 @@ export enum TokenKinds {
   Miscellanious,
   WildCard,
   EndOfFile,
+  Diagnostic
 }
 
 export enum CommentSize {

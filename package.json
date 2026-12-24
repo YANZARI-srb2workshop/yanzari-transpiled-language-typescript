@@ -1,6 +1,6 @@
 {
   "name": "@yanzari-srb2workshop/yanzari-transpiled-language",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "my programming language that will transpile to SRB2 Lua.",
   "keywords": [
     "language",
@@ -29,7 +29,6 @@
     "bun": "^1.4.5",
     "bun-types": "^1.4.5",
     "commander": "^15.1.0",
-    "semver": "^7.8.6",
     "typescript": "^7"
   },
   "allowScripts": {
@@ -37,8 +36,7 @@
   },
   "private": false,
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/semver": "^7.8.0"
+    "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^7"

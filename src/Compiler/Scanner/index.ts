@@ -51,7 +51,8 @@ function* runRule(
       }
     }
     var Result = callback({ base: base, token: token });
-    if (typeof Result.next()=="object") {
+    let Result_from_callback = Result.next()
+    if (typeof Result_from_callback.value=="object") {
       yield* callback({ base: base, token: token });
     }
     base.token = [];
@@ -122,16 +123,44 @@ export class Scanner {
     return this.token[offset];
   }
 
+  /**
+   * emits a token and places it in the `tokens` buffer
+   * 
+   * at the buffer position determined by `this.current_output_pos`.
+   * @param {Token} token Token Token to Emit
+   * @returns {void}
+   */
   emitToken(token: Token): void {
     // Type Checking
     let SafeResult = $Token.safeParse(token);
     if (SafeResult.success == false) {
-      ////////
-      /**/ ThrowError(SafeResult); //////////////
-    } ///////////////////////////////////////
+    /**/ThrowError(SafeResult);///////
+    }/////////////////////////////////
 
     // Add Token to the self.tokens buffer
     this.tokens[this.current_output_pos]?.push(token);
+  }
+
+  /**
+  * get a token already present in the output.
+  *
+  * If the `offset` is not provided,
+  * it returns all inserted tokens.
+  * @param {number|null} offset the offset to get the Token.
+  * 
+  */
+  public getInsertedToken(offset: number|null): Token|Token[]|undefined {
+    // Typing Check
+    if (offset!=null) {
+      assert(typeof offset =='number','offset must be a number')
+    }///////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////
+    if (offset==null) {
+      return this.tokens[this.current_output_pos]
+    }
+    const line = this.tokens[this.current_output_pos]
+    if (line==undefined) return undefined
+    return line[offset]
   }
 
   public async runRules() {
@@ -174,8 +203,10 @@ export class Scanner {
         if (safeResult.success==false) {
           ThrowError(safeResult)
         }
+        number_of_tokens=number_of_tokens-1
         if (options.token==true
-        || options.token==null) {
+        || options.token==null
+        || options.token==undefined) {
           stop_the_scanner = true
         } else {
           stop_the_scanner = false
@@ -195,20 +226,28 @@ export class Scanner {
           }
         }
       }
+      let passed = false
       while (true) {
-        var passed = false
+        passed = false
+
         let BreakingCrossFunction: boolean = false
-        thisScanner.rules.forEach((rule) => {
-          var ended: boolean|IteratorResult<ScannerRuleProducing, boolean>|Generator<ScannerRuleProducing,boolean,void> = runRule(thisScanner,rule,RuleCallback)
-          if (typeof ended!="boolean") {
-            ended = ended.next()
-          }
-          if (ended==true) {
-            passed = true
-            BreakingCrossFunction = true
-            return
+        thisScanner.rules.forEach((rule,rulename) => {
+          if (typeof rulename!="string") {
+            var ended: boolean|IteratorResult<ScannerRuleProducing, boolean>|Generator<ScannerRuleProducing,boolean,void> = runRule(thisScanner,rule,RuleCallback)
+            let ended_value
+            let ended_result
+            if (typeof ended!="boolean") {
+              ended_value = ended.next().value
+              ended_result = ended.next().value
+            }
+            if (ended_result==true) {
+              passed = true
+              BreakingCrossFunction = true
+              return
+            }
           }
         })
+
         if (BreakingCrossFunction) {
           break
         }
@@ -235,9 +274,17 @@ export class Scanner {
             /////////////////////////////////
 
             var can_break = runRule(thisScanner,thisScanner.rules.get("Unknown"),UnknownRuleCallback)
-            assert(can_break==true,"The result of the 'unknown' function must be a true.")
-            if (stop_the_scanner) {
-              break
+            if (typeof can_break!="boolean") {
+              var can_break_result = can_break.next()
+              assert(can_break_result.value==true,"The result of the 'unknown' generator must be a true.")
+              if (stop_the_scanner) {
+                break
+              }
+            } else {
+              assert(can_break==true,"The result of the 'unknown' function must be a true.")
+              if (stop_the_scanner) {
+                break
+              }
             }
           } else {
             break
@@ -246,8 +293,8 @@ export class Scanner {
       }
       return {
         output: thisScanner.tokens,
-        number_of_tokens,
-        number_of_unknown_characters,
+        number_of_tokens: number_of_tokens,
+        number_of_unknown_characters: number_of_unknown_characters,
         ended: true,
       };
     }

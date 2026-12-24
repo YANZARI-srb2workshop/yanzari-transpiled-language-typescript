@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { Scanner } from ".";
 import { SourceCode } from "../SourceCode/init";
 import { FileSystem } from "../FS";
+import { YAML } from "bun";
 
 test("Is the object created without error?", () => {
   let ScannerObject: Scanner = new Scanner(
@@ -14,10 +15,10 @@ test("Is the object created without error?", () => {
 test("What is created when generating tokens?", async function(){
   let ScannerObject: Scanner = new Scanner(
     new SourceCode({
-      content: "",
+      content: "a",
     }),
   );
-  let Handler = FileSystem.open("./result.json")
+  let Handler = FileSystem.open("./result.yaml")
   let result: (() => AsyncGenerator<unknown,any,any>)|AsyncGenerator<unknown,any,any> = await ScannerObject.runRules()
   result = await result()
   let TheResult = await result.next()
@@ -27,5 +28,8 @@ test("What is created when generating tokens?", async function(){
     }
     TheResult = await result.next()
   }
-  FileSystem.write(Handler,new TextEncoder().encode(JSON.stringify(TheResult.value)))
+  ScannerObject.errors.bucket.forEach((value) => {
+    console.log(`${value.type}: ${value.text}`)
+  })
+  FileSystem.write(Handler,new TextEncoder().encode(YAML.stringify(TheResult.value)))
 })
