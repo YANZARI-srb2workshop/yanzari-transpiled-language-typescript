@@ -4,7 +4,6 @@ import { ThrowError } from "../../../ZodUtils";
 import { Span } from "../../../Shared/span";
 import type { byte } from "../../../aliases";
 import { Marker } from "../backtracking/marker";
-import { ToDo } from "../../../Errors/TODO";
 
 const BYTE_MAX_VALUE = 255;
 const RANGE_MAX_VALUE = 255;
@@ -14,13 +13,36 @@ const $Marker = z.instanceof(Marker);
 
 // I can agree that Microsoft made the right call here by including `const`.
 // It fits perfectly for constants or things that don’t need to change.
+
+/**
+ * Cursor used by the scanner to read source text and advance through it.
+ *
+ * @remarks
+ * Based on the Lua `ScannerCursor`. It tracks the previous/current/next byte
+ * around a source location (`Span`) inside a normalized 2D byte-array source.
+ *
+ * @see {@link SourceCode}
+ * @see {@link Span}
+ * @see {@link Marker}
+ */
 export class Cursor {
+  /** Source code that allows the cursor to advance and capture characters. */
   private source: SourceCode;
+  /** Previous character that the cursor has already passed. */
   protected previous: byte | undefined;
+  /** Current character the cursor is on. */
   protected current: byte | undefined;
+  /** Next character the cursor will pass over. */
   protected next: byte | undefined;
+  /** Current location of the cursor. */
   protected location: Span = new Span(0, 0);
 
+  /**
+   * Creates a new cursor.
+   *
+   * @param source - Source code to read from.
+   * @throws If `source` is not a {@link SourceCode} instance.
+   */
   constructor(source: SourceCode) {
     let Result = $SourceCodeInstance.safeParse(source);
     if (Result.success == false) {
@@ -36,6 +58,14 @@ export class Cursor {
       }
     }
   }
+
+  /**
+   * Advances the cursor by one or more character steps.
+   *
+   * @param limit - Number of extra advance iterations (default `0`, meaning one step in this implementation).
+   * @returns `null` when already at EOF; otherwise `void`.
+   * @throws If `limit` is not a number.
+   */
   public advance(limit: number = 0): void | null {
     if (
       this.current == undefined &&
@@ -68,6 +98,15 @@ export class Cursor {
       }
     }
   }
+
+  /**
+   * Performs backtracking to a previously created marker.
+   *
+   * @param marker - Marker to restore cursor position from.
+   * @returns The current character at the restored position before refresh, or `undefined`.
+   * @throws If `marker` is not a {@link Marker} instance.
+   * @see {@link Cursor.newSpan}
+   */
   public backtrack(marker: Marker): byte | undefined {
     let SafeResult = $Marker.safeParse(marker);
     if (SafeResult.success == false) {
@@ -84,6 +123,12 @@ export class Cursor {
     this.next = Line[this.location.column + 1];
     return old;
   }
+
+  /**
+   * Checks whether the cursor is at end-of-line (EOL).
+   *
+   * @returns `true` when current is undefined but a next line exists.
+   */
   public isEOL(): boolean {
     if (
       this.current == null &&
@@ -93,6 +138,12 @@ export class Cursor {
     }
     return false;
   }
+
+  /**
+   * Checks whether the cursor is at end-of-file (EOF).
+   *
+   * @returns `true` when current is undefined and there is no next line.
+   */
   public isEOF(): boolean {
     if (
       this.current == null &&
@@ -102,15 +153,36 @@ export class Cursor {
     }
     return false;
   }
+
+  /**
+   * Gets the previous character at the cursor's current position.
+   */
   public getPreviousCharacter(): Readonly<byte | undefined> {
     return this.previous;
   }
+
+  /**
+   * Gets the character at the cursor's current position.
+   */
   public getCurrentCharacter(): Readonly<byte | undefined> {
     return this.current;
   }
+
+  /**
+   * Gets the next character at the cursor's current position.
+   */
   public getNextCharacter(): Readonly<byte | undefined> {
     return this.next;
   }
+
+  /**
+   * Gets a character by relative line/column offset from the current cursor location.
+   *
+   * @param line - Relative line offset (default `0`).
+   * @param column - Relative column offset (default `0`).
+   * @returns The byte at the requested position, or `undefined` if out of bounds.
+   * @throws If `line` or `column` is not a number.
+   */
   public getCharacter(line: number = 0, column: number = 0): byte | undefined {
     let SafeResult = $OptionalNumber.safeParse(line);
     if (SafeResult.success == false) {
@@ -150,17 +222,46 @@ export class Cursor {
     }
     return Line[this.location.column + column];
   }
+
+  /**
+   * Checks whether the current character matches a specific byte.
+   *
+   * @param the_char_to_match - Byte to compare.
+   * @returns `true` if current character equals `the_char_to_match`.
+   */
   public matchAChar(the_char_to_match: byte): boolean {
     return this.current === the_char_to_match;
   }
+
+  /**
+   * Checks whether the current character is inside an inclusive byte range.
+   *
+   * @param start_range - Range start (inclusive).
+   * @param end_range - Range end (inclusive).
+   * @returns `true` if current character is within range.
+   */
   public matchRangeAChar(start_range: byte, end_range: byte): boolean {
     if (this.current === undefined) return false;
     return this.current >= start_range && this.current <= end_range;
   }
+
+  /**
+   * Checks whether the current character is outside an inclusive byte range.
+   *
+   * @param start_range - Range start (inclusive).
+   * @param end_range - Range end (inclusive).
+   * @returns `true` if current character is outside range.
+   */
   public matchOutOfRangeAChar(start_range: byte, end_range: byte): boolean {
     if (this.current === undefined) return false;
     return this.current < start_range || this.current > end_range;
   }
+
+  /**
+   * Creates a span at the current cursor location.
+   *
+   * @returns A new {@link Span} for the current line/column.
+   */
   public newSpan() {
     return new Span(this.location.line, this.location.column);
   }

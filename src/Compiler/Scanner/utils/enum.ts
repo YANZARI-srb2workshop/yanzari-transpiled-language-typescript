@@ -1,37 +1,53 @@
 // Enums are actually quite easy.
 
+/**
+ * Kinds of tokens produced by the scanner.
+ *
+ * @remarks
+ * Based on the Lua scanner enums (`TokenKinds`).
+ */
 export enum TokenKinds {
   StartOfFile,
-  String,
-  Template,
-  Integer,
-  Float,
-  Exponent,
-  Hexadecimal,
-  Binary,
-  Octal,
-  Identifier,
-  BitString,
-  Keyword,
-  Operator,
+  String, // "1"
+  Template, // `1`
+  Integer, // 1
+  Float, // 1.2
+  Exponent, // 1e2
+  Hexadecimal, // 0xAA 0xBB
+  Binary, // 0b00110011
+  Octal, // 0o001
+  Identifier, // Flower
+  BitString, // b"hihi"
+  Keyword, // is
+  Operator, // +
   Indent,
   Dedent,
   NewLine,
-  Comment,
-  Directive,
-  Property,
-  Documentation,
-  Miscellanious,
-  WildCard,
-  EndOfFile,
-  Diagnostic
+  Comment, // //
+  Directive, // //!
+  Property, // //$
+  Documentation, // //@
+  Miscellanious, // Miscellaneous token category.
+  WildCard, // ?
+  EndOfFile, // EOF
+  Diagnostic,
 }
 
+/**
+ * Comment sizes.
+ *
+ * @see {@link TokenKinds.Comment}
+ */
 export enum CommentSize {
-  Short,
-  Long,
+  Short, // //
+  Long, // /* */
 }
 
+/**
+ * Miscellaneous token sub-kinds (extra token categories).
+ *
+ * @see {@link TokenKinds.Miscellanious}
+ */
 export enum MiscellaneousTokenKinds {
   Parentesis,
   CurlyBracket,
@@ -39,6 +55,14 @@ export enum MiscellaneousTokenKinds {
   Semicolon,
 }
 
+/**
+ * Operator token sub-kinds.
+ *
+ * @remarks
+ * Names with spaces are accessed with bracket notation (e.g. `OperatorsTokenKinds["Plus Plus"]`).
+ *
+ * @see {@link TokenKinds.Operator}
+ */
 export enum OperatorsTokenKinds {
   Plus, // +
   "Plus Plus", // ++
@@ -87,6 +111,9 @@ export enum OperatorsTokenKinds {
   Custom,
 }
 
+/**
+ * Direction of tokens that have sides (e.g. left/right parenthesis, brackets, braces).
+ */
 export enum TokenDirection {
   Left,
   Right,
