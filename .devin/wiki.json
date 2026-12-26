@@ -1,7 +1,19 @@
 {
   "repo_notes": [
     {
-      "content": ""
+      "content": "YTL is written in TypeScript (ESM) and targets Lua/Luau/MoonScript for SRB2. The compiler currently centers on SourceCode ingestion and the Scanner (lexer)."
+    },
+    {
+      "content": "Scanner rules are registered in src/Compiler/Scanner/rules/index.ts (string keys StartOfFile/EndOfFile/Unknown + numeric rule ids). Scanner rules are implemented as Rule instances with enter/loop/exit/exportable."
+    },
+    {
+      "content": "Language-independent rules (numeric/letter/string/etc.) are in src/Compiler/Scanner/rules/literal and src/Compiler/Scanner/rules/layout; shared constants in rules/shared.ts; keyword lookup in utils/keyword_table.ts."
+    },
+    {
+      "content": "Diagnostics use ErrorBucket (syntax errors/warnings), and unknown/error tokens use TokenKinds.Diagnostic with extra {type,text}; scanner state uses tokens[][] with a current output buffer."
+    },
+    {
+      "content": "Runtime validation uses Zod; see ZodUtils/ThrowError and the $ schemas in Scanner utils."
     }
   ],
   "pages": [
@@ -35,14 +47,14 @@
       ]
     },
     {
-        "title": "Installation",
-        "purpose": "Demonstrate the project installation process using GitHub Packages, helping beginners get set up.",
-        "parent": "Overview",
-        "page_notes": [
-            {
-                "content": ""
-            }
-        ]
+      "title": "Installation",
+      "purpose": "Demonstrate the project installation process using GitHub Packages, helping beginners get set up.",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
     },
     {
       "title": "Compiler Core & Ingestion",
@@ -75,7 +87,7 @@
     },
     {
       "title": "Lexical Scanner",
-      "purpose": "Overview of the lexical analysis subsystem (src/Compiler/Scanner/), explaining how normalized source code is traversed and converted into validated token streams, linking to child pages for engine, cursor, and token details.",
+      "purpose": "Overview of the lexical analysis subsystem (src/Compiler/Scanner/): SourceCode ingestion, Cursor traversal, Rule lifecycle, registered rule modules (strings/numbers/identifiers/comments/layout/operators), error buckets, and how Scanner.runRules produces validated token streams.",
       "page_notes": [
         {
           "content": ""
@@ -84,11 +96,51 @@
     },
     {
       "title": "Scanner Engine & Rule Pipeline",
-      "purpose": "Detailed breakdown of the Scanner class, the runRules async generator loop, the Rule class lifecycle (enter, loop, exit), and the registered rule modules (rules/index.ts and StartRule).",
+      "purpose": "Detailed breakdown of the Scanner class, its constructor and token buffer/emit APIs, the refactored runRules async generator wiring (runStartRule, runNormalRulesOnce, runUnknownRule, runEndRule, acceptToken), and how Rule lifecycle executes.",
       "parent": "Lexical Scanner",
       "page_notes": [
         {
           "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Scanner Rule Index & Lifecycle",
+      "purpose": "Reference for the rule registry in src/Compiler/Scanner/rules/index.ts: special string rules (StartOfFile, EndOfFile, Unknown) and numeric rule ids; how Rule.enter/loop/exit executes via Scanner.runRule/acceptToken and how runRules wires Start, main loop, Unknown, and End.",
+      "parent": "Lexical Scanner",
+      "page_notes": [
+        {
+          "content": "Explain how rules return Token|boolean|null, how enter=false skips, null/true/false affect stop/continue, and the 0-based spans."
+        }
+      ]
+    },
+    {
+      "title": "Scanner Rules: Literals & Strings",
+      "purpose": "Reference for literal rules: long/short/template/bit strings (src/Compiler/Scanner/rules/literal/string/*), Unicode identifiers with keyword lookup (identifier.ts + keyword_table.ts), numeric rules (integer/float/exponent/hex/binary/octal), wildcard (?), and parentesis/brackets/braces token kinds/directions.",
+      "parent": "Lexical Scanner",
+      "page_notes": [
+        {
+          "content": "Mention escape sequences shared from short string exportable, template interpolation handling, and unicode ID_Start/ID_Continue support. Note numeric rules use extra digits/base."
+        }
+      ]
+    },
+    {
+      "title": "Scanner Rules: Comments, Layout & Directives",
+      "purpose": "Reference for comments (short // and long /* */ with CommentSize), documentation //@ and directive #name args, whitespace consumption, indentation (Indent/Dedent), newline, and semicolon (Miscellanious). Includes extra structures (words/name/args) and error conditions (unterminated long comment/string, malformed digits, invalid escapes).",
+      "parent": "Lexical Scanner",
+      "page_notes": [
+        {
+          "content": "Explain layout ordering (newline/indentation/space before literals) and that diagnostics are stored in ErrorBucket and Diagnostic tokens."
+        }
+      ]
+    },
+    {
+      "title": "Scanner Testing & Token Dumps",
+      "purpose": "Guide for validating Scanner behavior with Bun scripts (SourceCode + Scanner.runRules async generator): inspecting Token kind category/operator/misc/size/direction, token bytes, extra payloads, number_of_tokens, unknown counters, and ErrorBucket contents.",
+      "parent": "Lexical Scanner",
+      "page_notes": [
+        {
+          "content": "Include sample inputs: ++, \"string\", chocolate, café/π/mañana, 0xFF/0b1010/0o77, B'1010'/X'FF00', // hi, /* */, (), [], {}, ?; note EOF token consistency after runRules refactor."
         }
       ]
     },
@@ -104,7 +156,7 @@
     },
     {
       "title": "Tokens, Enums & Error Handling",
-      "purpose": "Reference for the Token class, composable Zod token schemas ($GenericToken, $TokenKind, $Token), token category/operator/direction enums, and the ErrorBucket syntax error and warning accumulator.",
+      "purpose": "Reference for the Token class, composable Zod token schemas ($GenericToken, $TokenKind, $Token), token category/operator/comment-size/direction enums, keyword tables (Keywords/KeywordToInt/IntToKeyword), ErrorBucket syntax errors/warnings, Diagnostic token extra {type,text}, and JSDoc conventions.",
       "parent": "Lexical Scanner",
       "page_notes": [
         {
