@@ -1,3 +1,4 @@
+# package-lock.json and bun.lock are tracked so Dependabot can see resolved versions.
 version: 2
 
 updates:
