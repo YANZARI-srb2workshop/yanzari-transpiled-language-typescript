@@ -25,20 +25,20 @@
     "test": "bun test src/Compiler/index.test.ts"
   },
   "dependencies": {
-    "@commander-js/extra-typings": "^15.1.0",
-    "bun": "^1.4.5",
-    "bun-types": "^1.4.5",
-    "commander": "^15.1.0",
-    "typescript": "^7"
+    "@commander-js/extra-typings": "latest",
+    "bun": "latest",
+    "bun-types": "latest",
+    "commander": "latest",
+    "typescript": "latest"
   },
   "allowScripts": {
-    "bun@1.4.5": true
+    "bun@1.5.0": true
   },
   "private": false,
   "devDependencies": {
     "@types/bun": "latest"
   },
   "peerDependencies": {
-    "typescript": "^7"
+    "typescript": "latest"
   }
 }

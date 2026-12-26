@@ -6,10 +6,6 @@ out
 dist
 *.tgz
 
-# locks
-bun.lock
-package-lock.json
-
 # compiled bundles
 bundles/
 
