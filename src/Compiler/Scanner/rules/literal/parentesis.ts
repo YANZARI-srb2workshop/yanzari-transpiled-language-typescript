@@ -1,9 +1,10 @@
 import type { Scanner } from "../..";
 import { MiscellaneousTokenKinds, TokenDirection, TokenKinds } from "../../utils/enum";
+import type { MiscellaneousTokenKind } from "../../utils/enum";
 import { Rule } from "../../utils/scanning/rules";
 import { Token } from "../../utils/token";
 
-type ParenState = { category: MiscellaneousTokenKinds; isRight: boolean };
+type ParenState = { category: MiscellaneousTokenKind; isRight: boolean };
 
 /**
  * Parenthesis/bracket/brace rule.

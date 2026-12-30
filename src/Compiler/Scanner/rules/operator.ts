@@ -1,5 +1,6 @@
 import type { Scanner } from "..";
 import { OperatorsTokenKinds, TokenKinds } from "../utils/enum";
+import type { OperatorTokenKind } from "../utils/enum";
 import { Rule } from "../utils/scanning/rules";
 import { Token } from "../utils/token";
 import type { byte } from "../../aliases";
@@ -7,7 +8,7 @@ import type { byte } from "../../aliases";
 // The operator value in the Enum related to token types
 const Operator = TokenKinds.Operator;
 
-type OperatorKind = OperatorsTokenKinds;
+type OperatorKind = OperatorTokenKind;
 
 class OperatorNode {
   value: OperatorKind | null;
@@ -121,7 +122,7 @@ const ListOfOperators: {
   },
 };
 
-const CustomOperator = OperatorsTokenKinds.Custom;
+const CustomOperator = OperatorsTokenKinds["Custom"];
 
 const enter = function (base: Scanner): boolean {
   const ch = base.cursor.getCurrentCharacter();

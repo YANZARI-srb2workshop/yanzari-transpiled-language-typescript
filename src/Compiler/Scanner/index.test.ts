@@ -15,7 +15,7 @@ test("Is the object created without error?", () => {
 test("What is created when generating tokens?", async function(){
   let ScannerObject: Scanner = new Scanner(
     new SourceCode({
-      content: "a",
+      content: "a = b+c",
     }),
   );
   let Handler = FileSystem.open("./result.yaml")
